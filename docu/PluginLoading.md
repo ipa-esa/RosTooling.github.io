@@ -1,7 +1,7 @@
 # Plugins: loading and trust
 
 :::{note}
-**Preview.** The plugin support described in this section is not released yet and may still change.
+**Preview.** Plugin support is part of RosTooling 3.6.0 and the extension 2.6.0 as a preview. It may change in a minor release until it is declared stable. Models without `@` blocks are not affected.
 :::
 
 A RosTooling plugin is a Java library in a JAR file. Enabling a plugin runs its code with your permissions, so RosTooling loads a plugin only when you have enabled it and approved that exact file. This page explains the steps and the checks behind them.

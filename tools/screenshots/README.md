@@ -9,7 +9,7 @@ export EXT_ROOT=<RosTooling_Extension>/rostooling-languages
 # 1. a working copy of the sample models (the Studio writes into them)
 cp -r tools/screenshots/workspace tools/screenshots/work
 # 2. the harness
-WS_ROOT=$PWD/tools/screenshots/work ROSMODEL_JAR=$EXT_ROOT/server/rostooling_extension-2.5.0.jar PORT=8790 \
+WS_ROOT=$PWD/tools/screenshots/work ROSMODEL_JAR=$EXT_ROOT/server/rostooling_extension-2.6.0.jar PORT=8790 \
   node tools/screenshots/harness.js &
 # 3. the images (D is the folder with the models to open)
 cd tools/screenshots && D=$PWD/work/src/robot_demo OUT=../../vscode/images node s1.js

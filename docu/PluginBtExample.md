@@ -1,7 +1,7 @@
 # Plugins: example, BehaviorTree
 
 :::{note}
-**Preview.** The plugin support described in this section is not released yet and may still change.
+**Preview.** Plugin support is part of RosTooling 3.6.0 and the extension 2.6.0 as a preview. It may change in a minor release until it is declared stable. Models without `@` blocks are not affected.
 :::
 
 The BehaviorTree plugin is a RosTooling plugin that uses everything the [other pages](PluginConcepts.md) describe: a loader, a block and generated code. It models the leaf nodes of [BehaviorTree.CPP](https://www.behaviortree.dev/) v4 behaviour trees, which call ROS 2 actions, services and topics through BehaviorTree.ROS2, and generates their code and the node description for the [Groot2](https://www.behaviortree.dev/groot/) editor. It is the repository `rostooling-bt-plugin`, plugin id `de.fraunhofer.ipa.ros.plugin.bt`.

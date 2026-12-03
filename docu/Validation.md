@@ -154,6 +154,15 @@ The message is "A connection can only be formed by interfaces with the same type
 | A node is in more than one process | Error |
 | The number of threads is negative | Error |
 
+## Interfaces of system nodes
+
+| Check | Severity |
+| --- | --- |
+| A system node lists an interface that neither its node in `from:` nor an attached plugin declares | Error |
+| Two interfaces of one system node have the same name | Error |
+| The two sides of a connection resolve to different definitions of the same type, and their fields differ | Warning |
+| A custom `qos:` block of a publisher or subscriber does not set `durability`, so the generated code uses `transient_local` | Warning |
+
 ## Launch files and substitutions
 
 | Check | Severity |

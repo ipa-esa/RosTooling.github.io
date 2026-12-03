@@ -1,10 +1,10 @@
 # Agent skills
 
-A skill is a set of instructions that an AI agent loads when a task needs it. The extension delivers six skills. Together they let an agent write correct RosTooling models, build the code of a system and draw it, without you explaining the languages first. The [MCP tools](mcp-and-agents.md#the-tools) are what the agent uses to change the files. The skills tell it when and how.
+A skill is a set of instructions that an AI agent loads when a task needs it. The extension delivers eight skills. Together they let an agent write correct RosTooling models, build the code of a system and draw it, without you explaining the languages first. The [MCP tools](mcp-and-agents.md#the-tools) are what the agent uses to change the files. The skills tell it when and how.
 
 You do not choose a tool. You describe what you want, and the agent picks the skill that fits. You can also name a skill in your request, for example "Use the `ros-model` skill to ...".
 
-The skills are not tied to one agent. The extension installs the same six skills for **Claude Code, Antigravity, Codex CLI, Cursor and Gemini CLI**. Some agents also offer a skill as a command, for example `/ros-model` in Claude Code.
+The skills are not tied to one agent. The extension installs the same eight skills for **Claude Code, Antigravity, Codex CLI, Cursor and Gemini CLI**. Some agents also offer a skill as a command, for example `/ros-model` in Claude Code.
 
 ## Install the skills
 
@@ -41,6 +41,8 @@ The agent chooses the skill from your request. What each one does is described b
 - [`ros-system-builder`](#ros-system-builder): **build a whole system.** All custom nodes are implemented in parallel, the launch package is generated and the build is checked.
 - [`ros-plot`](#ros-plot): **show a system.** You get one HTML file with the system as an interactive graph.
 - [`update-ros-catalog`](#update-ros-catalog): **refresh the list of well-known ROS packages.** The agent can suggest packages from the updated table.
+- [`ros-bt`](#ros-bt): **build a behaviour tree.** Needs the BehaviorTree plugin.
+- [`ros-docker`](#ros-docker): **run nodes and systems in Docker.** Needs the Docker plugin.
 
 ### ros-model
 
@@ -90,6 +92,18 @@ The agent tells you where the HTML file is and does not open it, unless you ask.
 ### update-ros-catalog
 
 Refreshes the table of well-known ROS 2 packages in `references/popular-ros-packages.md`, from metrics.ros.org and two curated lists, plus addresses that you add. The agent uses the table to suggest packages. It is not a source for `from:` and `type:` references, which are always resolved against the catalogue of the extension. The agent needs access to the web for this skill and reports when a source could not be read.
+
+### ros-bt
+
+Builds behaviour trees for BehaviorTree.CPP version 4: it models the leaves and what they wrap, connects them to the orchestrator, generates the code, writes only the logic of the leaves and the tree file, and runs the result. It needs the [BehaviorTree plugin](../docu/PluginBtExample.md), which is not part of the extension and has to be [added, approved and enabled](plugins.md). It is a preview, like the plugins.
+
+> Create a behaviour tree that drives to a goal and reports when it arrives.
+
+### ros-docker
+
+Runs the nodes of a system in containers: it adds `@docker:` blocks to the models, generates Dockerfiles and compose files or uses the ones you have, imports existing Docker setups, and switches elements between container and native. It needs the Docker plugin, which is not part of the extension and has to be [added, approved and enabled](plugins.md). It is a preview, like the plugins.
+
+> Run the perception nodes of `patrol.rossystem` in Docker.
 
 ## Checks after every change
 

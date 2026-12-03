@@ -140,7 +140,7 @@ The Communication objects view edits a `.ros` file.
 :width: 100%
 ```
 
-The left side has the name of the interface package, a search field for definitions and fields, **Msg**, **Srv** and **Action** buttons for new types, the list of the definitions, and **Browse Standard ROS Types**. Every definition is a card with its name and its full name, such as `my_msgs/msg/Hello`. Its fields have a type and a name. The check box `[]` makes a field an array, and the field next to it takes the size of a fixed-size array (which needs a newer RosTooling than the current release, see [Communication objects](../docu/NewCommunicationObjects.md#arrays)). **Add `message` field** (or `request`, `response`, `goal`, `result` and `feedback`) adds a field, and the red button deletes one.
+The left side has the name of the interface package, a search field for definitions and fields, **Msg**, **Srv** and **Action** buttons for new types, the list of the definitions, and **Browse Standard ROS Types**. Every definition is a card with its name and its full name, such as `my_msgs/msg/Hello`. Its fields have a type and a name. The check box `[]` makes a field an array, and the field next to it takes the size of a fixed-size array (see [Communication objects](../docu/NewCommunicationObjects.md#arrays)). **Add `message` field** (or `request`, `response`, `goal`, `result` and `feedback`) adds a field, and the red button deletes one.
 
 ## Read-only models
 

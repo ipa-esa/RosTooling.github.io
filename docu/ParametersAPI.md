@@ -105,11 +105,7 @@ params_system:
 
 A binary value for a `Base64` parameter is written like this:
 
-:::{note}
-Base64 values need a RosTooling version that is newer than the current release. The server of the current release rejects them.
-:::
-
-<!-- check: group=base64 file=base64_pkg.ros2 skip="Base64 values are rejected by the server" -->
+<!-- check: group=base64 file=base64_pkg.ros2 -->
 ```text
 base64_pkg:
   artifacts:
@@ -120,7 +116,7 @@ base64_pkg:
           type: Base64
 ```
 
-<!-- check: group=base64 file=base64.rossystem skip="Base64 values are rejected by the server" -->
+<!-- check: group=base64 file=base64.rossystem -->
 ```text
 base64_system:
   nodes:

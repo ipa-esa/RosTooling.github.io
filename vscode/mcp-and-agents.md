@@ -70,7 +70,8 @@ Plugins are subject to the same [approval](../docu/PluginLoading.md#approval) as
 | `ros_set_system_property` | Sets the name or `fromFile` of the system. |
 | `ros_connect_interfaces` | Connects two interfaces, named `<node>.<interface>`. The order does not matter. |
 | `ros_auto_connect` | Proposes connections, and adds the chosen ones, see [Auto-connect](auto-connect.md). |
-| `ros_set_parameter` | Sets a parameter of a node, typed by its declaration. |
+| `ros_set_parameter` | Sets a parameter of a node, typed by its declaration. Array parameters take a list. |
+| `ros_add_interface` | Lists an interface of a node in the system without a connection, optionally under another name. |
 | `ros_add_process` | Groups nodes into a process. |
 | `ros_attach_plugins` | Sets the plugins of a slot of a node. |
 | `ros_remove_element` | Removes a node, process, subsystem or connection. |
@@ -88,6 +89,14 @@ Plugins are subject to the same [approval](../docu/PluginLoading.md#approval) as
 | `ros2_add_plugin_base`, `ros2_add_plugin`, `ros2_add_plugin_slot` | Add a [plugin base, a plugin and a slot](../docu/PluginConcepts.md). |
 | `ros2_remove_element` | Removes an artifact, interface, parameter or type. |
 | `ros_add_spec` | Adds a message, service or action type to a `.ros` file. |
+
+Where a publisher and a subscriber, or other kinds of interfaces, share a name, `ros2_remove_element`, `ros2_set_qos` and `ros2_set_property` take `kind` to choose one.
+
+**Several changes at once**
+
+| Tool | Purpose |
+| --- | --- |
+| `ros_batch` | Runs several editing tools in one call, with one short result for each. It is not atomic: what succeeded is saved even if a later operation fails. |
 
 **Plugins**
 

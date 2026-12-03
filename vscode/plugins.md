@@ -1,7 +1,7 @@
 # Plugins in VS Code
 
 :::{note}
-**Preview.** The plugin support is not released yet and may still change.
+**Preview.** Plugin support is part of RosTooling 3.6.0 and the extension 2.6.0 as a preview. It may change in a minor release until it is declared stable. Models without `@` blocks are not affected.
 :::
 
 RosTooling can be extended with plugins: Java libraries that add blocks, checks and code generators to the models. The pages in [Plugins](../docu/PluginConcepts.md) explain what plugins are and how they work, and [Loading and trust](../docu/PluginLoading.md) explains how a plugin is found, approved and loaded. This page covers how you use them in VS Code.

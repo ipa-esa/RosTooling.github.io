@@ -1,7 +1,7 @@
 # Plugins: extension blocks
 
 :::{note}
-**Preview.** The plugin support described in this section is not released yet and may still change.
+**Preview.** Plugin support is part of RosTooling 3.6.0 and the extension 2.6.0 as a preview. It may change in a minor release until it is declared stable. Models without `@` blocks are not affected.
 :::
 
 A RosTooling plugin adds its own information to a model with an **extension block**. A block starts with `@` and a name, and holds entries in the language of the plugin, for example the ports of a BehaviorTree leaf. RosTooling parses and checks the block against the schema that the plugin provides, completes and explains its entries in the editor, and lets the diagram and AI agents edit it, without knowing anything about the plugin itself.

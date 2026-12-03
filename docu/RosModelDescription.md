@@ -65,11 +65,7 @@ structure_pkg:
 
 Every entry is added as a `<depend>` entry to the generated `package.xml`.
 
-:::{note}
-Naming another package model in `dependencies:` needs a RosTooling version that is newer than the current release. The server of the current release only accepts `ExternalDependency`.
-:::
-
-<!-- check: group=dependency file=base_pkg.ros2 skip="package dependencies do not resolve yet" -->
+<!-- check: group=dependency file=base_pkg.ros2 -->
 ```text
 base_pkg:
   artifacts:
@@ -77,7 +73,7 @@ base_pkg:
       node: base_node
 ```
 
-<!-- check: group=dependency file=app_pkg.ros2 skip="package dependencies do not resolve yet" -->
+<!-- check: group=dependency file=app_pkg.ros2 -->
 ```text
 app_pkg:
   artifacts:
@@ -255,7 +251,7 @@ nav_pkg:
 - `plugins:` in an artifact lists plugins. Each one says which base it `implements:` and may declare interfaces and parameters of its own. An artifact with plugins is built as a shared library.
 - `pluginslots:` in a node declares where plugins plug in: the `base:` they must implement and the `parameter:` that carries the chosen plugins. Optional entries are `multiple: true` (several plugins may attach), `format: library` (the parameter takes library names, not class names) and `default:` (a plugin that applies when a system attaches none).
 
-A [system model](RosSystemModelDescription.md#attach-plugins-to-a-slot) chooses the plugins for each slot. Plugin support is a preview and may still change before the release.
+A [system model](RosSystemModelDescription.md#attach-plugins-to-a-slot) chooses the plugins for each slot. Plugin support is a preview and may change in a minor release.
 
 ## ROS 1 packages
 

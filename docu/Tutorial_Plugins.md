@@ -7,7 +7,7 @@ Plugins here are the *pluginlib* plugins of ROS 2, as the planners and controlle
 **What you need:** the [VS Code extension](../vscode/overview.md), ROS 2 (Jazzy in the examples), and the previous tutorials for the syntax: [package models](LearnRosModels.md) and [system models](LearnRosSystemModels.md). The page [Plugins: concepts](PluginConcepts.md) explains the parts in detail.
 
 ```{note}
-**Preview.** Plugin models are not released yet and may still change. They need a RosTooling version that is newer than the current release.
+**Preview.** Plugin models need RosTooling 3.6.0, in VS Code the extension 2.6.0, or newer. They are a preview and may change in a minor release.
 ```
 
 ## 1. The interfaces of the plugins

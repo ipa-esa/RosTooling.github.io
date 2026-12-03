@@ -193,7 +193,7 @@ params_system:
 
 ### Parameters of the whole system
 
-`parameters:` directly under the system declares parameters of the system itself. Each one has a type and a `value:`, which is its starting value. A `default:` on the type is used when there is no `value:`, but this needs a RosTooling version that is newer than the current release; until then write `value:`. In the generated launch file they become launch arguments, so the system can be configured when it is started: `ros2 launch <package> <system>.launch.py filter_rate:=30.0`.
+`parameters:` directly under the system declares parameters of the system itself. Each one has a type and a `value:`, which is its starting value. A `default:` on the type is used when there is no `value:`. In the generated launch file they become launch arguments, so the system can be configured when it is started: `ros2 launch <package> <system>.launch.py filter_rate:=30.0`.
 
 ### Launch substitutions
 
@@ -367,6 +367,21 @@ The validator reports a slot that is attached twice, a plugin that is listed twi
 existing_system:
   fromFile: "demo_bringup/launch/bringup.launch.py"
 ```
+
+### Arguments of the launch file
+
+A system with `fromFile:` can list arguments for that launch file under `launchArguments:`, directly after `fromFile:`. A system that includes it under `subSystems:` passes them to the launch file.
+
+<!-- check: group=fromfileargs file=fromfileargs.rossystem -->
+```text
+configured_system:
+  fromFile: "demo_bringup/launch/bringup.launch.py"
+  launchArguments:
+    - "use_sim_time": "true"
+    - "map": "$(find-pkg-share demo_bringup)/maps/lab.yaml"
+```
+
+Names and values are strings. A value may contain [launch substitutions](#launch-substitutions), which are evaluated when the system is launched. The arguments reach only that launch file. The values are fixed by the model and cannot be overridden from the command line of the including system. A parameter of the including system that is already passed to the subsystem takes the place of the argument. The validator reports a name that is listed twice and a wrong substitution.
 
 ## What the validator checks
 

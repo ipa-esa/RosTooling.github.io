@@ -25,7 +25,7 @@ Use a scratch folder, never the repository, for the working copy: the Studio wri
 EXT=/home/adm-esa/coresense-ws/src/RosTooling_Extension/rostooling-languages
 SCR=<scratchpad>                      # any scratch folder
 cp -r tools/screenshots/workspace $SCR/work
-EXT_ROOT=$EXT WS_ROOT=$SCR/work ROSMODEL_JAR=$EXT/server/rostooling_extension-2.5.0.jar \
+EXT_ROOT=$EXT WS_ROOT=$SCR/work ROSMODEL_JAR=$EXT/server/rostooling_extension-2.6.0.jar \
   PORT=8790 GLSP_PORT=5995 nohup node tools/screenshots/harness.js > $SCR/harness.log 2>&1 &
 cd tools/screenshots
 D=$SCR/work/src/robot_demo OUT=../../vscode/images node s1.js     # screenshots
@@ -56,7 +56,7 @@ VS=$EXT/.vscode-test/vscode-linux-x64-1.147.0          # a VS Code that was down
 mkdir -p $SCR/vsdata/user/User && cat > $SCR/vsdata/user/User/settings.json <<JSON
 { "workbench.startupEditor": "none", "telemetry.telemetryLevel": "off", "update.mode": "none",
   "workbench.colorTheme": "Default Dark Modern", "security.workspace.trust.enabled": false,
-  "rostooling-languages.server.jarPath": "$EXT/server/rostooling_extension-2.5.0.jar" }
+  "rostooling-languages.server.jarPath": "$EXT/server/rostooling_extension-2.6.0.jar" }
 JSON
 DISPLAY=:1 nohup $VS/code --user-data-dir=$SCR/vsdata/user --extensions-dir=$SCR/vsdata/ext \
   --extensionDevelopmentPath=$EXT --remote-debugging-port=9333 --no-sandbox --disable-gpu \

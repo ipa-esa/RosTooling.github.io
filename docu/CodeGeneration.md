@@ -80,11 +80,11 @@ Every parameter value that the system sets for a node becomes a launch argument 
 ros2 launch demo_system demo_system.launch.py rate:=2.0
 ```
 
-A parameter that the system declares itself under `parameters:` is also a launch argument, and `$(var name)` in a [launch substitution](RosSystemModelDescription.md#launch-substitutions) refers to it. Give it its starting value with `value:`. (With a RosTooling version newer than the current release, a `default:` on its type is used when there is no `value:`.) A string value with a launch substitution is passed to the launch system as it is, and the generated code makes sure that it stays a string.
+A parameter that the system declares itself under `parameters:` is also a launch argument, and `$(var name)` in a [launch substitution](RosSystemModelDescription.md#launch-substitutions) refers to it. Give it its starting value with `value:`. Without a `value:`, the `default:` on its type is used. A string value with a launch substitution is passed to the launch system as it is, and the generated code makes sure that it stays a string.
 
 ### Namespaces
 
-A `namespace:` of a node in the model becomes the namespace of its action in the launch file. When the node also has a parameter file, the file is named after the namespace and the node, for example `config/my_ns_node1.yaml` with the key `/my_ns/node1:`, and the launch file loads that file. A leading slash of the namespace is dropped and other slashes become `_` in the file name. This needs a RosTooling version that is newer than the current release. The current release writes a file that the launch file does not find.
+A `namespace:` of a node in the model becomes the namespace of its action in the launch file. When the node also has a parameter file, the file is named after the namespace and the node, for example `config/my_ns_node1.yaml` with the key `/my_ns/node1:`, and the launch file loads that file. A leading slash of the namespace is dropped and other slashes become `_` in the file name.
 
 ### Processes
 

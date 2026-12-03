@@ -50,7 +50,7 @@ my_component:
 
 The error is "Couldn't resolve reference to TopicSpec 'my_msgs_package/msg/String'": the type is not defined anywhere that RosTooling can see. The message also names two ways to fix it, to add the project that defines the type or to generate a `.ros` model for it, see [Communication objects](NewCommunicationObjects.md).
 
-To use an existing type, delete the text between the quotes and press `Ctrl+Space` there. The editor lists the types of the catalogue. Choose `std_msgs/msg/String` and the error disappears. (In VS Code this needs a RosTooling version that is newer than the current release. With the current release, write the full name, or choose the type in the Studio under **Browse ROS Types** in its component view.) To see where a type is defined, put the cursor on it and use **Go to Definition** (`F12`, in Eclipse `F2`).
+To use an existing type, delete the text between the quotes and press `Ctrl+Space` there. The editor lists the types of the catalogue. Choose `std_msgs/msg/String` and the error disappears. (You can also choose the type in the Studio under **Browse ROS Types** in its component view.) To see where a type is defined, put the cursor on it and use **Go to Definition** (`F12`, in Eclipse `F2`).
 
 ## 4. A grammar error
 

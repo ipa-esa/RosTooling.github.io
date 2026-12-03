@@ -1,7 +1,7 @@
 # Plugins: writing a plugin
 
 :::{note}
-**Preview.** The plugin interface is version 1.0.0 and is not released yet. It may still change.
+**Preview.** The plugin interface is version 1.1.0, released with RosTooling 3.6.0 as a preview. It may change in a minor release until it is declared stable.
 :::
 
 This page is for developers who want to extend RosTooling with a plugin of their own: a Java library that adds blocks to the model language, checks them, generates code and file for them, and offers tools to editors and AI agents. For the models that describe pluginlib plugins, see [Plugins: concepts](PluginConcepts.md).
@@ -77,6 +77,7 @@ A plugin implements `RosToolingPlugin`. Only `id()`, `blocks()` and `validate(..
 | `validate(ValidationContext)` | Semantic checks of a block. |
 | `generatePackage(PackageGenerationContext)` | Phase B of the generation of a package. |
 | `generateSystem(SystemGenerationContext)` | Phase B of the generation of a system. |
+| `startupClaims(SystemGenerationContext)` | The nodes and subsystems of a system that the plugin starts itself, see [Starting elements yourself](#starting-elements-yourself). |
 | `tools()` | The tools of the plugin, as `PluginToolDescriptor`s. |
 
 This is a complete small plugin that is used in the tests of RosTooling. It has a block `@probe` for nodes and a loader `probe`.
@@ -162,6 +163,12 @@ A plugin never writes a file that RosTooling owns, a file that the user is prote
 The **package build** that a plugin adds to a package, with `context.packageBuild()`, consists of structured entries, not text: package dependencies, `find_package` calls, library and executable targets, install rules, test targets and `package.xml` exports. RosTooling checks and escapes them, and writes the `CMakeLists.txt` and the `package.xml` itself.
 
 In a **system**, a plugin writes only into folders that are named after it, `config/<plugin>/`, `launch/<plugin>/` and `plugins/<plugin>/`. To start something, it adds a launch include with `addLaunchInclude(path, arguments)`. RosTooling puts it in its own scoped group in the launch file of the system, with the arguments given as literals, as launch arguments of the system or as substitutions.
+
+### Starting elements yourself
+
+A plugin that starts a node or a subsystem in its own way, for example in a container, returns a `StartupClaim(element, defaultClaimed)` for it from `startupClaims(...)`. This needs plugin interface 1.1.0. RosTooling keeps the element in the generated launch file behind a launch argument named `<system>.<element>_in_<last part of the plugin id>`, with `defaultClaimed` as its default, and a value given on the command line wins. Every launch file with claims also has the argument `run_claimed_natively` (default `false`), which starts all claimed elements natively, also in subsystems. `startupClaimArgument(element)` returns the name of the argument, so that you can pass it to your own launch include.
+
+Generation fails for a claim of an unknown element or of a node in a process, for two claims of one element and for a clash of argument names. A system without claims generates the same files as before.
 
 ### Tools
 

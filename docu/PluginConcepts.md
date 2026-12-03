@@ -1,7 +1,7 @@
 # Plugins: concepts
 
 :::{note}
-**Preview.** The plugin support described in this section is not released yet and may still change.
+**Preview.** Plugin support is part of RosTooling 3.6.0 and the extension 2.6.0 as a preview. It may change in a minor release until it is declared stable. Models without `@` blocks are not affected.
 :::
 
 The word *plugin* has two meanings in RosTooling, and this section covers both.
