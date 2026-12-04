@@ -6,7 +6,7 @@ The core (RosTooling) and the VS Code extension have separate versions. Each ext
 
 | Date | Core | Extension | Highlights |
 | --- | --- | --- | --- |
-| 2026-12-02 | 3.6.0 | 2.6.0 | [Plugins](PluginConcepts.md) (Preview), completion and hover, fixed-size arrays, `launchArguments:` |
+| 2026-12-03 | 3.6.0 | 2.6.0 | [Plugins](PluginConcepts.md) (Preview), completion and hover, fixed-size arrays, `launchArguments:` |
 | 2026-11-16 | 3.5.0 | 2.5.0 | Target distributions, auto-connect |
 | 2026-11-13 | 3.4.0 | 2.4.0 | GLSP diagram server, MCP authoring tools |
 | 2026-11-03 | 3.3.x | 2.3.0 | Qualified interface names, launch substitutions, validation before generation |
